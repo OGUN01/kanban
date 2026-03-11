@@ -1,0 +1,64 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  body {
+    @apply bg-zinc-950 text-zinc-100 antialiased;
+  }
+
+  /* Custom Scrollbar for Kanban Columns */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    @apply bg-zinc-800 rounded-full;
+  }
+  
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-zinc-700;
+  }
+
+  /* Markdown Preview Styles */
+  .markdown-preview {
+    @apply leading-relaxed;
+  }
+  .markdown-preview p {
+    @apply mb-2 last:mb-0;
+  }
+  .markdown-preview ul {
+    @apply list-disc pl-4 mb-2 last:mb-0;
+  }
+  .markdown-preview ol {
+    @apply list-decimal pl-4 mb-2 last:mb-0;
+  }
+  .markdown-preview li {
+    @apply mb-1 last:mb-0;
+  }
+  .markdown-preview a {
+    @apply text-indigo-400 hover:underline;
+  }
+  .markdown-preview strong {
+    @apply font-semibold text-zinc-300;
+  }
+  .markdown-preview code {
+    @apply bg-zinc-800 px-1 py-0.5 rounded text-[10px] font-mono text-indigo-300;
+  }
+  .markdown-preview pre {
+    @apply bg-zinc-800 p-2 rounded mb-2 overflow-x-auto;
+  }
+  .markdown-preview pre code {
+    @apply bg-transparent p-0 text-zinc-300;
+  }
+  .markdown-preview input[type="checkbox"] {
+    @apply mr-1.5 accent-indigo-500;
+  }
+}
