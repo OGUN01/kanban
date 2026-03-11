@@ -121,13 +121,13 @@ export function SubtaskModal({ subtask, category, isOpen, onClose, onSave }: Sub
   return (
     <div className={cn(
       "fixed inset-0 z-[60] flex items-center justify-center bg-black/60 backdrop-blur-sm transition-all",
-      isFullScreen ? "p-0" : "p-4"
+      isFullScreen ? "p-0" : "p-0 sm:p-4"
     )}>
       <div className={cn(
         "bg-zinc-950 border-zinc-800 flex flex-col transition-all duration-200",
         isFullScreen
           ? "w-full h-full rounded-none border-0"
-          : "rounded-2xl w-full max-w-2xl max-h-[90vh] shadow-2xl overflow-hidden border"
+          : "rounded-none sm:rounded-2xl w-full h-full sm:h-auto sm:max-w-2xl sm:max-h-[90vh] shadow-2xl overflow-hidden border-0 sm:border"
       )}>
         {/* Header */}
         <div className="flex items-center justify-between p-4 border-b border-zinc-800 shrink-0">
@@ -204,7 +204,7 @@ export function SubtaskModal({ subtask, category, isOpen, onClose, onSave }: Sub
           </div>
 
           {videoIds.length > 0 && (
-            <div className={cn("grid gap-4", videoIds.length > 1 ? "grid-cols-2" : "grid-cols-1")}>
+            <div className={cn("grid gap-4", videoIds.length > 1 ? "grid-cols-1 sm:grid-cols-2" : "grid-cols-1")}>
               {videoIds.map((id, i) => (
                 <div key={i} className="aspect-video w-full rounded-lg overflow-hidden border border-zinc-800 bg-black">
                   <iframe

@@ -18,15 +18,15 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-zinc-950 text-zinc-100 font-sans">
-      <Toaster theme="dark" position="bottom-right" />
+    <div className="min-h-[100dvh] bg-zinc-950 text-zinc-100 font-sans">
+      <Toaster theme="dark" position="bottom-center" />
       <header className="border-b border-zinc-800 bg-zinc-950/50 backdrop-blur-md sticky top-0 z-10">
-        <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 h-14 sm:h-16 flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <div className="w-8 h-8 rounded-lg bg-indigo-500 flex items-center justify-center font-bold text-white">
+            <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-indigo-500 flex items-center justify-center font-bold text-white text-sm sm:text-base">
               CK
             </div>
-            <h1 className="font-semibold text-lg tracking-tight">Creator Kanban</h1>
+            <h1 className="font-semibold text-base sm:text-lg tracking-tight">Creator Kanban</h1>
           </div>
           <div className="flex items-center gap-4">
             <div className="text-sm text-zinc-400 font-medium hidden sm:block">
@@ -44,7 +44,7 @@ export default function App() {
         </div>
       </header>
       
-      <main className="max-w-7xl mx-auto h-[calc(100vh-4rem)]">
+      <main className="max-w-7xl mx-auto h-[calc(100dvh-3.5rem)] sm:h-[calc(100dvh-4rem)]">
         <KanbanBoard />
       </main>
     </div>

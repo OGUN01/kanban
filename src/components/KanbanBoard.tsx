@@ -5,6 +5,7 @@ import {
   closestCorners,
   KeyboardSensor,
   PointerSensor,
+  TouchSensor,
   useSensor,
   useSensors,
   DragStartEvent,
@@ -53,7 +54,13 @@ export function KanbanBoard() {
   const sensors = useSensors(
     useSensor(PointerSensor, {
       activationConstraint: {
-        distance: 5, // 5px movement required before drag starts (helps with clicking)
+        distance: 5,
+      },
+    }),
+    useSensor(TouchSensor, {
+      activationConstraint: {
+        delay: 200,
+        tolerance: 8,
       },
     }),
     useSensor(KeyboardSensor, {
@@ -213,7 +220,7 @@ export function KanbanBoard() {
 
   return (
     <div className="h-full flex flex-col">
-      <div className="px-6 pt-6 flex gap-2 overflow-x-auto no-scrollbar shrink-0">
+      <div className="px-4 sm:px-6 pt-4 sm:pt-6 flex gap-2 overflow-x-auto no-scrollbar shrink-0">
         <button
           onClick={() => setActiveFilter('all')}
           className={cn(
@@ -248,7 +255,7 @@ export function KanbanBoard() {
       </div>
 
       <div className="flex-1 overflow-x-auto overflow-y-hidden snap-x snap-mandatory md:snap-none">
-        <div className="h-full flex gap-6 p-6 min-w-max">
+        <div className="h-full flex gap-4 sm:gap-6 p-4 sm:p-6 min-w-max">
           <DndContext
             sensors={sensors}
             collisionDetection={closestCorners}

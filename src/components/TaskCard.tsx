@@ -73,7 +73,7 @@ export function TaskCard({ task, onDelete, onClick }: TaskCardProps) {
           <div
             {...attributes}
             {...listeners}
-            className="cursor-grab active:cursor-grabbing text-zinc-600 hover:text-zinc-400 p-1 -ml-2 rounded"
+            className="cursor-grab active:cursor-grabbing text-zinc-600 hover:text-zinc-400 p-2 sm:p-1 -ml-2 rounded touch-none"
             onClick={(e) => e.stopPropagation()}
           >
             <GripVertical size={16} />
@@ -88,7 +88,7 @@ export function TaskCard({ task, onDelete, onClick }: TaskCardProps) {
             e.stopPropagation();
             onDelete(task.id);
           }}
-          className="text-zinc-600 hover:text-red-400 opacity-0 group-hover:opacity-100 transition-opacity p-1"
+          className="text-zinc-600 hover:text-red-400 opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity p-1"
         >
           <Trash2 size={14} />
         </button>

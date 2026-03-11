@@ -115,13 +115,13 @@ Do not include any other text or markdown formatting outside the JSON array.`;
     <>
       <div className={cn(
         "fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm transition-all",
-        isFullScreen ? "p-0" : "p-4"
+        isFullScreen ? "p-0" : "p-0 sm:p-4"
       )}>
         <div className={cn(
           "bg-zinc-950 border-zinc-800 flex flex-col transition-all duration-200",
-          isFullScreen 
-            ? "w-full h-full rounded-none border-0" 
-            : "rounded-2xl w-full max-w-md max-h-[90vh] shadow-2xl overflow-hidden border"
+          isFullScreen
+            ? "w-full h-full rounded-none border-0"
+            : "rounded-none sm:rounded-2xl w-full h-full sm:h-auto sm:max-w-md sm:max-h-[90vh] shadow-2xl overflow-hidden border-0 sm:border"
         )}>
           <div className="flex items-center justify-between p-4 border-b border-zinc-800 shrink-0">
             <h2 className="text-lg font-semibold text-zinc-100">
@@ -154,7 +154,7 @@ Do not include any other text or markdown formatting outside the JSON array.`;
               />
             </div>
 
-            <div className={cn("grid gap-5", isFullScreen ? "grid-cols-2" : "grid-cols-1")}>
+            <div className={cn("grid gap-5", isFullScreen ? "grid-cols-1 sm:grid-cols-2" : "grid-cols-1")}>
               <div className="flex flex-col gap-5">
                 <div>
                   <label className="block text-xs font-medium text-zinc-400 mb-1.5 uppercase tracking-wider">Description</label>
@@ -269,7 +269,7 @@ Do not include any other text or markdown formatting outside the JSON array.`;
                       <button
                         type="button"
                         onClick={() => setEditingSubtask(subtask)}
-                        className="p-1.5 text-zinc-600 hover:text-indigo-400 opacity-0 group-hover:opacity-100 transition-all"
+                        className="p-1.5 text-zinc-600 hover:text-indigo-400 opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition-all"
                         title="Open Subtask Details"
                       >
                         <Maximize2 size={14} />
@@ -277,7 +277,7 @@ Do not include any other text or markdown formatting outside the JSON array.`;
                       <button
                         type="button"
                         onClick={() => setSubtasks(subtasks.filter(s => s.id !== subtask.id))}
-                        className="p-1.5 text-zinc-600 hover:text-red-400 opacity-0 group-hover:opacity-100 transition-all"
+                        className="p-1.5 text-zinc-600 hover:text-red-400 opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition-all"
                       >
                         <Trash2 size={14} />
                       </button>
